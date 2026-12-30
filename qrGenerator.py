@@ -16,8 +16,14 @@ def generator(data, file_name):
   
   print(f"QR code saved as {file_name}")
   
-if __name__ == "__main__":
+while True:
   print("\n" + "+="*5 + " QR Code generator " + "=+"*5)
+  
   data = input('\nText or URL to generate QR code: ')
   file_name = input("File name (e.g. qr_code.png): ")
+  
   generator(data, file_name)
+  
+  if input("\nMake another QR code? (y/n): ").lower() != "y":
+    print("Program ended.")
+    break
